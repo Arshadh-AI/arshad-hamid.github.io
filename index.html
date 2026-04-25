@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arshad Hamid — Generative AI Architect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #111111;
+      --ink-mid: #444444;
+      --ink-soft: #888888;
+      --accent: #1A6B5A;
+      --accent-light: #E6F2EF;
+      --accent-mid: #2E9E80;
+      --border: #E2DDD7;
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'Outfit', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 4rem;
+      background: rgba(247,245,240,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -20%; right: -10%;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(46,158,128,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.4rem;
+      opacity: 0; animation: fadeUp 0.7s 0.1s forwards;
+    }
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 5vw, 5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+      opacity: 0; animation: fadeUp 0.7s 0.25s forwards;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      font-weight: 300;
+      color: var(--ink-mid);
+      margin-bottom: 1.8rem;
+      opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+    }
+    .hero-summary {
+      font-size: 1rem;
+      color: var(--ink-mid);
+      max-width: 480px;
+      line-height: 1.8;
+      margin-bottom: 2.4rem;
+      opacity: 0; animation: fadeUp 0.7s 0.55s forwards;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.7s 0.7s forwards;
+    }
+    .btn-primary {
+      padding: 0.85rem 2rem;
+      background: var(--accent);
+      color: white;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      border: none; border-radius: 3px;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #155a4a; transform: translateY(-1px); }
+    .btn-outline {
+      padding: 0.85rem 2rem;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-right {
+      display: flex; flex-direction: column; gap: 1.5rem;
+      opacity: 0; animation: fadeIn 1s 0.8s forwards;
+    }
+    .hero-stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.6rem 2rem;
+      display: flex; align-items: center; gap: 1.4rem;
+    }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .stat-text { font-size: 0.9rem; color: var(--ink-mid); line-height: 1.5; }
+    .stat-text strong { display: block; color: var(--ink); font-weight: 500; font-size: 0.95rem; }
+    .award-card {
+      background: var(--accent);
+      border-radius: 8px;
+      padding: 1.4rem 2rem;
+      color: white;
+    }
+    .award-label {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em;
+      text-transform: uppercase; opacity: 0.75; margin-bottom: 0.4rem;
+    }
+    .award-text { font-size: 0.92rem; line-height: 1.6; }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 4rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-header {
+      display: flex; align-items: baseline; gap: 1.2rem;
+      margin-bottom: 3.5rem; padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-num {
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-style: italic;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--surface); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .about-text p { font-size: 1rem; color: var(--ink-mid); margin-bottom: 1.2rem; line-height: 1.85; }
+    .about-text p strong { color: var(--ink); font-weight: 500; }
+    .differentiators { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+    .differentiators li {
+      padding: 1rem 1.2rem;
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      font-size: 0.9rem;
+      color: var(--ink-mid);
+      line-height: 1.6;
+    }
+    .contact-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.8rem; }
+    .pill {
+      padding: 0.4rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-mid);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.8rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .skill-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
+    .skill-card-title {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      padding: 0.3rem 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.8rem;
+      color: var(--ink-mid);
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--surface); }
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 3rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-meta { position: relative; }
+    .exp-period {
+      font-size: 0.8rem; font-weight: 500;
+      color: var(--ink-soft); letter-spacing: 0.03em;
+      margin-bottom: 0.4rem;
+    }
+    .exp-company {
+      font-size: 0.88rem; font-weight: 600;
+      color: var(--accent);
+    }
+    .exp-role {
+      font-family: var(--serif);
+      font-size: 1.2rem; font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .exp-client {
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.8rem;
+    }
+    .exp-desc { font-size: 0.92rem; color: var(--ink-mid); margin-bottom: 1rem; line-height: 1.8; }
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+    .exp-bullets li {
+      font-size: 0.88rem;
+      color: var(--ink-mid);
+      padding-left: 1.2rem;
+      position: relative;
+      line-height: 1.7;
+    }
+    .exp-bullets li::before {
+      content: '—';
+      position: absolute; left: 0;
+      color: var(--accent-mid);
+      font-size: 0.75rem;
+    }
+    .exp-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .stack-tag {
+      padding: 0.2rem 0.65rem;
+      background: var(--accent-light);
+      border-radius: 3px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    .award-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: #FFF8E6;
+      border: 1px solid #F0D080;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #8A6A00;
+      margin-bottom: 1rem;
+    }
+    .award-badge::before { content: '🏆'; font-size: 0.9rem; }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex; flex-direction: column; gap: 0.8rem;
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.07); }
+    .project-icon {
+      width: 44px; height: 44px;
+      background: var(--accent-light);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 0.4rem;
+    }
+    .project-name {
+      font-family: var(--serif);
+      font-size: 1.2rem; font-weight: 400;
+      color: var(--ink); letter-spacing: -0.01em;
+    }
+    .project-desc { font-size: 0.88rem; color: var(--ink-mid); line-height: 1.75; }
+    .project-result {
+      font-size: 0.82rem; font-weight: 500;
+      color: var(--accent);
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .project-tag {
+      padding: 0.2rem 0.65rem;
+      background: var(--bg);
+      border-radius: 3px;
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+    }
+
+    /* ── EDUCATION & CERTS ── */
+    #education { background: var(--surface); }
+    .edu-certs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .edu-item { padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
+    .edu-item:last-child { border-bottom: none; }
+    .edu-degree {
+      font-family: var(--serif);
+      font-size: 1.1rem; font-weight: 400;
+      color: var(--ink); margin-bottom: 0.3rem;
+    }
+    .edu-school { font-size: 0.88rem; color: var(--ink-mid); }
+    .edu-year { font-size: 0.78rem; color: var(--ink-soft); margin-top: 0.2rem; }
+    .cert-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--bg);
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+    .cert-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .cert-name { font-size: 0.88rem; color: var(--ink-mid); line-height: 1.5; display: flex; flex-direction: column; gap: 0.15rem; }
+    .cert-meta { font-size: 0.75rem; color: var(--ink-soft); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--ink); }
+    #contact .section-title { color: white; }
+    #contact .section-num { color: var(--accent-mid); }
+    #contact .section-header { border-bottom-color: rgba(255,255,255,0.1); }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .contact-intro {
+      font-family: var(--serif);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.5;
+      margin-bottom: 2rem;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.4rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      text-decoration: none;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { background: rgba(46,158,128,0.15); border-color: var(--accent-mid); color: white; }
+    .contact-link-icon { font-size: 1.1rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-label {
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+    .form-input, .form-textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 4px;
+      padding: 0.85rem 1rem;
+      color: white;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--accent-mid); }
+    .form-textarea { resize: vertical; min-height: 130px; }
+    .btn-send {
+      align-self: flex-start;
+      padding: 0.9rem 2.2rem;
+      background: var(--accent);
+      color: white;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      border: none; border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-send:hover { background: var(--accent-mid); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0A0A0A;
+      padding: 2rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+    .footer-loc { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 2rem; }
+      .hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; }
+      .hero-right { display: none; }
+      .about-grid, .contact-layout, .edu-certs-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Arshad Hamid</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <p class="hero-label">Generative AI Architect · Bangalore, India</p>
+      <h1 class="hero-name">Arshad<br/><em>Hamid</em></h1>
+      <p class="hero-title">AI Architecture Lead &amp; GenAI Platform Leader</p>
+      <p class="hero-summary">
+        Enterprise Generative AI Architect with <strong>18+ years</strong> of experience
+        building scalable platforms and <strong>4+ years</strong> delivering production-grade
+        LLM systems. Specialized in Agentic AI, RAG, and multi-agent orchestration
+        across regulated industries.
+      </p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn-primary">View Experience</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat-card">
+        <div class="stat-num">18+</div>
+        <div class="stat-text">
+          <strong>Years of Experience</strong>
+          Enterprise platforms, distributed systems &amp; AI delivery
+        </div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-num">4+</div>
+        <div class="stat-text">
+          <strong>Years in GenAI / LLMs</strong>
+          Production-grade RAG, Agentic AI &amp; LLMOps
+        </div>
+      </div>
+      <div class="award-card">
+        <div class="award-label">🏆 HCLTech CTO Customer Impact Award — Jan 2026</div>
+        <div class="award-text">Recognized for architecting enterprise-scale Generative AI platforms delivering measurable business value and platform adoption in regulated environments.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2 class="section-title">About Me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I am an Enterprise Generative AI Architect with deep expertise in building
+            <strong>production-grade AI systems</strong> — not just proofs of concept. My
+            work spans Agentic AI, Retrieval-Augmented Generation (RAG), multi-agent
+            orchestration, and Azure-native AI platforms.
+          </p>
+          <p>
+            Over 18 years, I've delivered complex enterprise programs for global firms
+            including <strong>GSK, J.P. Morgan Chase, Morgan Stanley</strong>, and others
+            in pharma, banking, financial services, and insurance.
+          </p>
+          <p>
+            My unique strength lies in combining cutting-edge AI innovation with
+            <strong>18+ years of legacy modernization</strong> and enterprise delivery experience
+            — trusted to operate in audit-heavy, compliance-driven environments.
+          </p>
+          <div class="contact-pills">
+            <a href="mailto:arshad.hamid@gmail.com" class="pill">✉ arshad.hamid@gmail.com</a>
+            <a href="https://linkedin.com/in/arshad-hamid-272b21b" target="_blank" class="pill">💼 LinkedIn</a>
+            <a href="https://github.com/Arshadh-AI" target="_blank" class="pill">🐙 GitHub</a>
+            <span class="pill">📍 Bangalore, India</span>
+          </div>
+        </div>
+        <div>
+          <ul class="differentiators">
+            <li>Architected enterprise-scale GenAI platforms in production — not just PoCs</li>
+            <li>Deep expertise in Agentic AI, RAG, and LLMOps across regulated industries (pharma, BFSI, capital markets)</li>
+            <li>Proven ability to standardize AI delivery platforms enabling reuse across teams</li>
+            <li>Strong combination of cutting-edge AI innovation with legacy modernization</li>
+            <li>Trusted to operate in audit-heavy, compliance-driven environments with strict governance and Responsible AI requirements</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Key Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-card-title">AI Architecture &amp; Strategy</div>
+          <div class="skill-tags">
+            <span class="skill-tag">GenAI Architecture</span>
+            <span class="skill-tag">AI Governance</span>
+            <span class="skill-tag">Responsible AI</span>
+            <span class="skill-tag">Risk Management</span>
+            <span class="skill-tag">Stakeholder Engagement</span>
+            <span class="skill-tag">Roadmap Development</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">Generative AI &amp; LLMs</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Agentic AI</span>
+            <span class="skill-tag">Multi-Agent Orchestration</span>
+            <span class="skill-tag">RAG / Hybrid RAG</span>
+            <span class="skill-tag">Azure OpenAI</span>
+            <span class="skill-tag">GPT / Claude / LLaMA</span>
+            <span class="skill-tag">PEFT · LoRA · QLoRA</span>
+            <span class="skill-tag">Prompt Engineering</span>
+            <span class="skill-tag">Hallucination Mitigation</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">Machine Learning &amp; Deep Learning</div>
+          <div class="skill-tags">
+            <span class="skill-tag">XGBoost</span>
+            <span class="skill-tag">Random Forest</span>
+            <span class="skill-tag">CNN · RNN · LSTM</span>
+            <span class="skill-tag">TensorFlow / Keras</span>
+            <span class="skill-tag">Feature Engineering</span>
+            <span class="skill-tag">Model Evaluation</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">Cloud &amp; MLOps</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Microsoft Azure</span>
+            <span class="skill-tag">Azure Databricks</span>
+            <span class="skill-tag">Azure ML</span>
+            <span class="skill-tag">MLflow</span>
+            <span class="skill-tag">Unity Catalog</span>
+            <span class="skill-tag">CI/CD · GitHub Actions</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">LLMOps</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">Frameworks &amp; Development</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">FastAPI</span>
+            <span class="skill-tag">React / Next.js</span>
+            <span class="skill-tag">LangChain · LangGraph</span>
+            <span class="skill-tag">CrewAI · Google ADK</span>
+            <span class="skill-tag">MCP</span>
+            <span class="skill-tag">Kong API Gateway</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">Databases &amp; Search</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Azure AI Search</span>
+            <span class="skill-tag">Pinecone · FAISS</span>
+            <span class="skill-tag">Vector Databases</span>
+            <span class="skill-tag">SQL Server · DB2</span>
+            <span class="skill-tag">MongoDB</span>
+            <span class="skill-tag">Unity Catalog</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2 class="section-title">Experience</h2>
+      </div>
+      <div class="exp-list">
+
+        <!-- HCLTech -->
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-period">Jul 2025 – Present</div>
+            <div class="exp-company">HCLTech</div>
+          </div>
+          <div class="exp-content">
+            <div class="exp-role">Associate General Manager / Generative AI Architect</div>
+            <div class="award-badge">HCLTech CTO Customer Impact Award — Jan 2026</div>
+
+            <div class="exp-client">Client: GSK — R&amp;D Finance Conversational AI Platform</div>
+            <p class="exp-desc">Production-scale agentic AI platform modernizing R&D financial reporting using a Plan-Execute-Verify architecture.</p>
+            <ul class="exp-bullets">
+              <li>Architected enterprise-grade Plan-Execute-Verify pipeline using LangGraph &amp; FastAPI for natural language querying of complex R&amp;D financial data</li>
+              <li>Engineered metadata-driven RAG + Text-to-SQL system with automated SQL validation and self-correcting retry loops ensuring 100% data safety</li>
+              <li>Implemented hybrid multi-modal retrieval (vector + BM25 + RRF fusion) via Azure AI Search, evaluated using nDCG</li>
+              <li>Integrated Azure OpenAI with Kong API Gateway achieving P95 latency &lt;4 seconds through token budgeting and streaming</li>
+              <li>Enforced Responsible AI controls: grounding, citations, bias detection, audit logging</li>
+            </ul>
+            <div class="exp-stack">
+              <span class="stack-tag">LangGraph</span><span class="stack-tag">FastAPI</span>
+              <span class="stack-tag">Azure OpenAI</span><span class="stack-tag">Azure AI Search</span>
+              <span class="stack-tag">Azure Databricks</span><span class="stack-tag">React/Next.js</span>
+              <span class="stack-tag">Kong API Gateway</span>
+            </div>
+
+            <div style="margin-top:2rem;">
+              <div class="exp-client">Client: GSK — Generative AI Development Kit</div>
+              <p class="exp-desc">Standardized enterprise GenAI platform enabling reusable AI development, fine-tuning, and multi-agent orchestration.</p>
+              <ul class="exp-bullets">
+                <li>Designed &amp; delivered enterprise GenAI Development Kit to standardize AI development across teams</li>
+                <li>Engineered LoRA/QLoRA fine-tuning pipelines for high-performance LLM domain adaptation</li>
+                <li>Built production-grade multi-agent systems using LangGraph and Google ADK on Databricks serving endpoints</li>
+                <li>Designed reusable MCP templates for Genie Space, Azure AI Search, and ADLS</li>
+              </ul>
+              <div class="exp-stack">
+                <span class="stack-tag">Azure Databricks</span><span class="stack-tag">MLflow</span>
+                <span class="stack-tag">LangGraph</span><span class="stack-tag">Google ADK</span>
+                <span class="stack-tag">MCP</span><span class="stack-tag">Unity Catalog</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TCS -->
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-period">May 2022 – Jun 2025</div>
+            <div class="exp-company">TCS</div>
+          </div>
+          <div class="exp-content">
+            <div class="exp-role">Associate Consultant / Generative AI Engineer</div>
+            <ul class="exp-bullets">
+              <li><strong>IntelliChat (Multi-Modal RAG):</strong> Led RAG system using LangChain &amp; OpenAI CLIP for image embeddings, integrating SharePoint &amp; Pinecone for enterprise knowledge retrieval</li>
+              <li><strong>HR Assist AI (LLM Fine-Tuning):</strong> Fine-tuned LLaMA 3-8B using QLoRA; deployed via FastAPI &amp; Azure ML Online Endpoints</li>
+              <li><strong>RetentionEdge:</strong> XGBoost + Deep Learning model achieving 85% accuracy in employee attrition prediction</li>
+              <li><strong>DeepLoan:</strong> TensorFlow/Keras model for loan default prediction achieving 90% accuracy</li>
+            </ul>
+            <div class="exp-stack">
+              <span class="stack-tag">LangChain</span><span class="stack-tag">LLaMA 3</span>
+              <span class="stack-tag">QLoRA</span><span class="stack-tag">FastAPI</span>
+              <span class="stack-tag">Azure ML</span><span class="stack-tag">Pinecone</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Mahindra -->
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-period">Sep 2020 – May 2022</div>
+            <div class="exp-company">Tech Mahindra</div>
+          </div>
+          <div class="exp-content">
+            <div class="exp-role">Technical Manager</div>
+            <ul class="exp-bullets">
+              <li>Led technical delivery for Morgan Stanley engagements, translating business requirements into scalable distributed system architectures</li>
+              <li>Managed cross-functional teams across engineering, QA, and production support ensuring high availability and SLA adherence</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- JP Morgan -->
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-period">Aug 2015 – Sep 2019</div>
+            <div class="exp-company">J.P. Morgan Chase</div>
+          </div>
+          <div class="exp-content">
+            <div class="exp-role">Associate Vice President</div>
+            <ul class="exp-bullets">
+              <li>Worked on Fixed Income Reporting Warehouse (FIRW) to optimize reporting processes</li>
+              <li>Spearheaded migration of CPU-heavy jobs from mainframe to Microfocus Enterprise Edition, reducing operational costs</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Earlier -->
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-period">2007 – 2015</div>
+            <div class="exp-company">Infosys · Genpact Headstrong · CSC</div>
+          </div>
+          <div class="exp-content">
+            <div class="exp-role">Technology Lead / Lead Consultant / Senior Software Engineer</div>
+            <ul class="exp-bullets">
+              <li>Delivered financial modules for JP Morgan Chase and Morgan Stanley at Genpact Headstrong Capital Markets</li>
+              <li>Led CRL Loyalties project for Amex at Infosys — end-to-end module delivery, code reviews &amp; knowledge transfers</li>
+              <li>Supported production environments for Aegon Financial Corporation &amp; Sammons Financial Group (insurance domain) at CSC</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2 class="section-title">Featured Projects</h2>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-icon">🤖</div>
+          <div class="project-name">R&amp;D Finance Conversational AI</div>
+          <p class="project-desc">Agentic AI platform for GSK modernizing R&D financial reporting. Natural language querying over complex financial data using Plan-Execute-Verify architecture.</p>
+          <div class="project-result">⚡ P95 latency &lt;4s · 100% data safety</div>
+          <div class="project-tags">
+            <span class="project-tag">LangGraph</span>
+            <span class="project-tag">Azure OpenAI</span>
+            <span class="project-tag">RAG + Text-to-SQL</span>
+            <span class="project-tag">FastAPI</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon">🧰</div>
+          <div class="project-name">GenAI Development Kit</div>
+          <p class="project-desc">Standardized enterprise platform enabling reusable AI development, fine-tuning, and multi-agent orchestration across GSK engineering teams.</p>
+          <div class="project-result">📦 Zero-downtime CI/CD · Reusable MCP templates</div>
+          <div class="project-tags">
+            <span class="project-tag">Databricks</span>
+            <span class="project-tag">MLflow</span>
+            <span class="project-tag">Google ADK</span>
+            <span class="project-tag">MCP</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon">📚</div>
+          <div class="project-name">IntelliChat — Multi-Modal RAG</div>
+          <p class="project-desc">Enterprise knowledge retrieval system using LangChain and OpenAI CLIP for image embeddings, integrating SharePoint &amp; Pinecone at scale.</p>
+          <div class="project-result">🔍 Multi-modal retrieval across text &amp; images</div>
+          <div class="project-tags">
+            <span class="project-tag">LangChain</span>
+            <span class="project-tag">CLIP</span>
+            <span class="project-tag">Pinecone</span>
+            <span class="project-tag">SharePoint</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon">💬</div>
+          <div class="project-name">HR Assist AI</div>
+          <p class="project-desc">Fine-tuned LLaMA 3-8B using QLoRA for company policy queries, deployed as a production FastAPI service on Azure ML Online Endpoints.</p>
+          <div class="project-result">🎯 Domain-adapted LLM · Production deployment</div>
+          <div class="project-tags">
+            <span class="project-tag">LLaMA 3-8B</span>
+            <span class="project-tag">QLoRA</span>
+            <span class="project-tag">Azure ML</span>
+            <span class="project-tag">FastAPI</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon">📊</div>
+          <div class="project-name">RetentionEdge</div>
+          <p class="project-desc">Employee attrition predictor combining XGBoost and Deep Learning for HR decision support.</p>
+          <div class="project-result">✅ 85% prediction accuracy</div>
+          <div class="project-tags">
+            <span class="project-tag">XGBoost</span>
+            <span class="project-tag">Deep Learning</span>
+            <span class="project-tag">Feature Engineering</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon">🏦</div>
+          <div class="project-name">DeepLoan</div>
+          <p class="project-desc">Loan default risk predictor using TensorFlow/Keras for financial services risk management.</p>
+          <div class="project-result">✅ 90% prediction accuracy</div>
+          <div class="project-tags">
+            <span class="project-tag">TensorFlow</span>
+            <span class="project-tag">Keras</span>
+            <span class="project-tag">Risk Modeling</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2 class="section-title">Education &amp; Certifications</h2>
+      </div>
+      <div class="edu-certs-grid">
+        <div>
+          <h3 style="font-family:var(--serif);font-size:1rem;font-weight:400;color:var(--ink-soft);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.5rem;">Education</h3>
+          <div class="edu-item">
+            <div class="edu-degree">PG Program in AI &amp; Machine Learning</div>
+            <div class="edu-school">In partnership with Purdue University</div>
+            <div class="edu-year">2024 – 2025</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-degree">MCA — Master of Computer Applications</div>
+            <div class="edu-school">Jamia Hamdard University, New Delhi</div>
+            <div class="edu-year">2003 – 2006</div>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-family:var(--serif);font-size:1rem;font-weight:400;color:var(--ink-soft);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.5rem;">Certifications</h3>
+          <div class="cert-item">
+            <span class="cert-dot"></span>
+            <span class="cert-name">
+              <a href="https://www.credly.com/badges/11aa5395-f9bc-43bf-8223-be9270898db2/linked_in_profile" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border);">NVIDIA-Certified Associate: Generative AI &amp; LLMs</a>
+              <span class="cert-meta">NVIDIA · Mar 2026 – Mar 2028</span>
+            </span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-dot"></span>
+            <span class="cert-name">
+              <a href="https://learn.microsoft.com/api/credentials/share/en-us/ArshadHamid-9834/B4298361C3073135?sharingId" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border);">Microsoft Certified: Azure AI Engineer Associate</a>
+              <span class="cert-meta">Microsoft · Dec 2025 – Dec 2026</span>
+            </span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-dot"></span>
+            <span class="cert-name">
+              ChatGPT Deployment Practitioner
+              <span class="cert-meta">OpenAI · Sep 2025</span>
+            </span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-dot"></span>
+            <span class="cert-name">
+              AI Technical Practitioner
+              <span class="cert-meta">OpenAI Partner U · Sep 2025</span>
+            </span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-dot"></span>
+            <span class="cert-name">
+              AI Sales Practitioner
+              <span class="cert-meta">OpenAI Partner U · Sep 2025</span>
+            </span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-dot"></span>
+            <span class="cert-name">
+              <a href="https://credentials.databricks.com/1b9f3a74-3d93-4aa6-b13c-ca4e0c23aa7d" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border);">Academy Accreditation – Databricks Fundamentals</a>
+              <span class="cert-meta">Databricks · Aug 2025 – Aug 2026</span>
+            </span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-dot"></span>
+            <span class="cert-name">
+              <a href="https://www.credly.com/badges/6f0c40f0-8ac6-4d72-b614-14b05f21a288/linked_in_profile" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border);">MCP Build &amp; Connect Tools</a>
+              <span class="cert-meta">O'Reilly · Jul 2025</span>
+            </span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-dot"></span>
+            <span class="cert-name">
+              <a href="https://success.simplilearn.com/ccd70422-f509-4790-b0d9-3d829d4dbce4" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border);">Post Graduate Program in AI &amp; Machine Learning</a>
+              <span class="cert-meta">Purdue University · Nov 2024</span>
+            </span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-dot"></span>
+            <span class="cert-name">
+              <a href="https://www.tcsion.com/iDH/user/credential/view/1016-9dc700da-a692-11ef-86b9-005056b47784" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border);">Hands-on AI for Real-World Applications</a>
+              <span class="cert-meta">IIT Kharagpur · Oct 2024</span>
+            </span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-dot"></span>
+            <span class="cert-name">
+              <a href="https://www.credly.com/badges/178d4199-311a-47f5-b67c-aa19c851f7e4/linked_in_profile" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border);">Deep Learning using TensorFlow</a>
+              <span class="cert-meta">IBM · Oct 2024</span>
+            </span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-dot"></span>
+            <span class="cert-name">
+              Python for Data Science
+              <span class="cert-meta">IBM · Apr 2024</span>
+            </span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-dot"></span>
+            <span class="cert-name">
+              Certified Scrum Master® (CSM)
+              <span class="cert-meta">Scrum Alliance</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2 class="section-title">Get in Touch</h2>
+      </div>
+      <div class="contact-layout">
+        <div>
+          <p class="contact-intro">Let's build something meaningful together.</p>
+          <div class="contact-links">
+            <a href="mailto:arshad.hamid@gmail.com" class="contact-link">
+              <span class="contact-link-icon">✉</span>
+              arshad.hamid@gmail.com
+            </a>
+            <a href="https://linkedin.com/in/arshad-hamid-272b21b" target="_blank" class="contact-link">
+              <span class="contact-link-icon">💼</span>
+              linkedin.com/in/arshad-hamid-272b21b
+            </a>
+            <a href="https://github.com/Arshadh-AI" target="_blank" class="contact-link">
+              <span class="contact-link-icon">🐙</span>
+              github.com/Arshadh-AI
+            </a>
+            <a href="tel:+919620662277" class="contact-link">
+              <span class="contact-link-icon">📱</span>
+              +91 96206 62277
+            </a>
+          </div>
+        </div>
+        <div>
+          <form class="contact-form" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input type="text" class="form-input" placeholder="John Smith" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-input" placeholder="john@company.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea class="form-textarea" placeholder="Tell me about the opportunity or project…"></textarea>
+            </div>
+            <button type="submit" class="btn-send">Send Message →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-copy">© 2026 Arshad Hamid. All rights reserved.</span>
+    <span class="footer-loc">📍 Bangalore, India</span>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-send');
+      btn.textContent = '✓ Message Sent!';
+      btn.style.background = '#2E9E80';
+      setTimeout(() => {
+        btn.textContent = 'Send Message →';
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+    }
+
+    // Scroll-triggered fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.skill-card, .project-card, .exp-item, .cert-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(16px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
